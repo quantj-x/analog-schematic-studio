@@ -1,0 +1,778 @@
+{
+  "schemaVersion": 2,
+  "format": "analog-schematic-studio",
+  "id": "ex_cross_coupled_latch",
+  "name": "Cross-Coupled CMOS Latch",
+  "description": "Symmetric back-to-back CMOS latch with mirrored input stage and non-connecting cross-coupled feedback lines.",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-12-07T00:22:19.452Z",
+  "activeCellId": "ex_cross_coupled_latch_cell",
+  "cells": [
+    {
+      "id": "ex_cross_coupled_latch_cell",
+      "name": "cross_coupled_latch",
+      "page": {
+        "width": 2400,
+        "height": 1600,
+        "gridSize": 20,
+        "showGrid": true,
+        "snapToGrid": true,
+        "preset": "free",
+        "orientation": "landscape",
+        "physicalWidthMm": 297,
+        "physicalHeightMm": 210
+      },
+      "viewport": {
+        "panX": -60,
+        "panY": -40,
+        "zoom": 1.1
+      },
+      "instances": [
+        {
+          "id": "m1",
+          "name": "M1",
+          "componentId": "pmos",
+          "position": {
+            "x": 180,
+            "y": 140
+          },
+          "rotation": 0,
+          "mirrorX": true,
+          "mirrorY": false,
+          "parameters": {
+            "model": "PMOS",
+            "w": "2u",
+            "l": "0.18u",
+            "m": "1",
+            "nf": "1",
+            "implicitBulk": "VDD"
+          },
+          "customParameters": []
+        },
+        {
+          "id": "m2",
+          "name": "M2",
+          "componentId": "nmos",
+          "position": {
+            "x": 180,
+            "y": 300
+          },
+          "rotation": 0,
+          "mirrorX": true,
+          "mirrorY": false,
+          "parameters": {
+            "model": "NMOS",
+            "w": "1u",
+            "l": "0.18u",
+            "m": "1",
+            "nf": "1",
+            "implicitBulk": "VSS"
+          },
+          "customParameters": []
+        },
+        {
+          "id": "m3",
+          "name": "M3",
+          "componentId": "pmos",
+          "position": {
+            "x": 380,
+            "y": 140
+          },
+          "rotation": 0,
+          "mirrorX": false,
+          "mirrorY": false,
+          "parameters": {
+            "model": "PMOS",
+            "w": "2u",
+            "l": "0.18u",
+            "m": "1",
+            "nf": "1",
+            "implicitBulk": "VDD"
+          },
+          "customParameters": []
+        },
+        {
+          "id": "m4",
+          "name": "M4",
+          "componentId": "nmos",
+          "position": {
+            "x": 380,
+            "y": 300
+          },
+          "rotation": 0,
+          "mirrorX": false,
+          "mirrorY": false,
+          "parameters": {
+            "model": "NMOS",
+            "w": "1u",
+            "l": "0.18u",
+            "m": "1",
+            "nf": "1",
+            "implicitBulk": "VSS"
+          },
+          "customParameters": []
+        },
+        {
+          "id": "vdd1",
+          "name": "VDD1",
+          "componentId": "vdd",
+          "position": {
+            "x": 280,
+            "y": 60
+          },
+          "rotation": 0,
+          "mirrorX": false,
+          "mirrorY": false,
+          "parameters": {
+            "netName": "VDD"
+          },
+          "customParameters": []
+        },
+        {
+          "id": "gnd1",
+          "name": "GND1",
+          "componentId": "gnd",
+          "position": {
+            "x": 280,
+            "y": 380
+          },
+          "rotation": 0,
+          "mirrorX": false,
+          "mirrorY": false,
+          "parameters": {
+            "netName": "GND"
+          },
+          "customParameters": []
+        },
+        {
+          "id": "out_q",
+          "name": "OUT_Q",
+          "componentId": "out_port",
+          "position": {
+            "x": 80,
+            "y": 220
+          },
+          "rotation": 0,
+          "mirrorX": true,
+          "mirrorY": false,
+          "parameters": {
+            "netName": "Q"
+          },
+          "customParameters": []
+        },
+        {
+          "id": "out_qb",
+          "name": "OUT_QB",
+          "componentId": "out_port",
+          "position": {
+            "x": 480,
+            "y": 220
+          },
+          "rotation": 0,
+          "mirrorX": false,
+          "mirrorY": false,
+          "parameters": {
+            "netName": "QB"
+          },
+          "customParameters": []
+        },
+        {
+          "id": "t1",
+          "name": "TXT1",
+          "componentId": "text",
+          "position": {
+            "x": 280,
+            "y": 10
+          },
+          "rotation": 0,
+          "mirrorX": false,
+          "mirrorY": false,
+          "parameters": {
+            "text": "Cross-Coupled CMOS Latch",
+            "fontSize": "15"
+          },
+          "customParameters": []
+        }
+      ],
+      "wires": [
+        {
+          "id": "w_vdd_l",
+          "points": [
+            {
+              "x": 280,
+              "y": 80
+            },
+            {
+              "x": 160,
+              "y": 80
+            },
+            {
+              "x": 160,
+              "y": 100
+            }
+          ],
+          "startJunctionId": "j_vdd",
+          "endPin": {
+            "instanceId": "m1",
+            "pinName": "S"
+          }
+        },
+        {
+          "id": "w_vdd_r",
+          "points": [
+            {
+              "x": 280,
+              "y": 80
+            },
+            {
+              "x": 400,
+              "y": 80
+            },
+            {
+              "x": 400,
+              "y": 100
+            }
+          ],
+          "startJunctionId": "j_vdd",
+          "endPin": {
+            "instanceId": "m3",
+            "pinName": "S"
+          }
+        },
+        {
+          "id": "w_gnd_l",
+          "points": [
+            {
+              "x": 160,
+              "y": 340
+            },
+            {
+              "x": 160,
+              "y": 360
+            },
+            {
+              "x": 280,
+              "y": 360
+            }
+          ],
+          "startPin": {
+            "instanceId": "m2",
+            "pinName": "S"
+          },
+          "endJunctionId": "j_gnd"
+        },
+        {
+          "id": "w_gnd_r",
+          "points": [
+            {
+              "x": 280,
+              "y": 360
+            },
+            {
+              "x": 400,
+              "y": 360
+            },
+            {
+              "x": 400,
+              "y": 340
+            }
+          ],
+          "startJunctionId": "j_gnd",
+          "endPin": {
+            "instanceId": "m4",
+            "pinName": "S"
+          }
+        },
+        {
+          "id": "w_q_top",
+          "points": [
+            {
+              "x": 160,
+              "y": 180
+            },
+            {
+              "x": 160,
+              "y": 200
+            }
+          ],
+          "startPin": {
+            "instanceId": "m1",
+            "pinName": "D"
+          },
+          "endJunctionId": "j_q_cross"
+        },
+        {
+          "id": "w_q_mid",
+          "points": [
+            {
+              "x": 160,
+              "y": 200
+            },
+            {
+              "x": 160,
+              "y": 220
+            }
+          ],
+          "startJunctionId": "j_q_cross",
+          "endJunctionId": "j_q_port"
+        },
+        {
+          "id": "w_q_bot",
+          "points": [
+            {
+              "x": 160,
+              "y": 220
+            },
+            {
+              "x": 160,
+              "y": 260
+            }
+          ],
+          "startJunctionId": "j_q_port",
+          "endPin": {
+            "instanceId": "m2",
+            "pinName": "D"
+          }
+        },
+        {
+          "id": "w_q_out",
+          "points": [
+            {
+              "x": 160,
+              "y": 220
+            },
+            {
+              "x": 100,
+              "y": 220
+            }
+          ],
+          "startJunctionId": "j_q_port",
+          "endPin": {
+            "instanceId": "out_q",
+            "pinName": "P"
+          }
+        },
+        {
+          "id": "w_qb_top",
+          "points": [
+            {
+              "x": 400,
+              "y": 180
+            },
+            {
+              "x": 400,
+              "y": 220
+            }
+          ],
+          "startPin": {
+            "instanceId": "m3",
+            "pinName": "D"
+          },
+          "endJunctionId": "j_qb_port"
+        },
+        {
+          "id": "w_qb_mid",
+          "points": [
+            {
+              "x": 400,
+              "y": 220
+            },
+            {
+              "x": 400,
+              "y": 240
+            }
+          ],
+          "startJunctionId": "j_qb_port",
+          "endJunctionId": "j_qb_cross"
+        },
+        {
+          "id": "w_qb_bot",
+          "points": [
+            {
+              "x": 400,
+              "y": 240
+            },
+            {
+              "x": 400,
+              "y": 260
+            }
+          ],
+          "startJunctionId": "j_qb_cross",
+          "endPin": {
+            "instanceId": "m4",
+            "pinName": "D"
+          }
+        },
+        {
+          "id": "w_qb_out",
+          "points": [
+            {
+              "x": 400,
+              "y": 220
+            },
+            {
+              "x": 460,
+              "y": 220
+            }
+          ],
+          "startJunctionId": "j_qb_port",
+          "endPin": {
+            "instanceId": "out_qb",
+            "pinName": "P"
+          }
+        },
+        {
+          "id": "w_gl_top",
+          "points": [
+            {
+              "x": 220,
+              "y": 140
+            },
+            {
+              "x": 240,
+              "y": 140
+            },
+            {
+              "x": 240,
+              "y": 240
+            }
+          ],
+          "startPin": {
+            "instanceId": "m1",
+            "pinName": "G"
+          },
+          "endJunctionId": "j_gl"
+        },
+        {
+          "id": "w_gl_bot",
+          "points": [
+            {
+              "x": 240,
+              "y": 240
+            },
+            {
+              "x": 240,
+              "y": 300
+            },
+            {
+              "x": 220,
+              "y": 300
+            }
+          ],
+          "startJunctionId": "j_gl",
+          "endPin": {
+            "instanceId": "m2",
+            "pinName": "G"
+          }
+        },
+        {
+          "id": "w_gr_top",
+          "points": [
+            {
+              "x": 340,
+              "y": 140
+            },
+            {
+              "x": 320,
+              "y": 140
+            },
+            {
+              "x": 320,
+              "y": 200
+            }
+          ],
+          "startPin": {
+            "instanceId": "m3",
+            "pinName": "G"
+          },
+          "endJunctionId": "j_gr"
+        },
+        {
+          "id": "w_gr_bot",
+          "points": [
+            {
+              "x": 320,
+              "y": 200
+            },
+            {
+              "x": 320,
+              "y": 300
+            },
+            {
+              "x": 340,
+              "y": 300
+            }
+          ],
+          "startJunctionId": "j_gr",
+          "endPin": {
+            "instanceId": "m4",
+            "pinName": "G"
+          }
+        },
+        {
+          "id": "w_cross_q_to_gr",
+          "points": [
+            {
+              "x": 160,
+              "y": 200
+            },
+            {
+              "x": 320,
+              "y": 200
+            }
+          ],
+          "startJunctionId": "j_q_cross",
+          "endJunctionId": "j_gr"
+        },
+        {
+          "id": "w_cross_qb_to_gl",
+          "points": [
+            {
+              "x": 400,
+              "y": 240
+            },
+            {
+              "x": 240,
+              "y": 240
+            }
+          ],
+          "startJunctionId": "j_qb_cross",
+          "endJunctionId": "j_gl"
+        }
+      ],
+      "junctions": [
+        {
+          "id": "j_vdd",
+          "position": {
+            "x": 280,
+            "y": 80
+          },
+          "explicit": true
+        },
+        {
+          "id": "j_gnd",
+          "position": {
+            "x": 280,
+            "y": 360
+          },
+          "explicit": true
+        },
+        {
+          "id": "j_q_cross",
+          "position": {
+            "x": 160,
+            "y": 200
+          },
+          "explicit": true
+        },
+        {
+          "id": "j_q_port",
+          "position": {
+            "x": 160,
+            "y": 220
+          },
+          "explicit": true
+        },
+        {
+          "id": "j_qb_port",
+          "position": {
+            "x": 400,
+            "y": 220
+          },
+          "explicit": true
+        },
+        {
+          "id": "j_qb_cross",
+          "position": {
+            "x": 400,
+            "y": 240
+          },
+          "explicit": true
+        },
+        {
+          "id": "j_gl",
+          "position": {
+            "x": 240,
+            "y": 240
+          },
+          "explicit": true
+        },
+        {
+          "id": "j_gr",
+          "position": {
+            "x": 320,
+            "y": 200
+          },
+          "explicit": true
+        }
+      ],
+      "labels": [],
+      "nets": [
+        {
+          "id": "net_QB_1",
+          "name": "QB",
+          "isNamed": true,
+          "isGlobal": false,
+          "pinRefs": [
+            {
+              "instanceId": "m1",
+              "pinName": "G"
+            },
+            {
+              "instanceId": "m2",
+              "pinName": "G"
+            },
+            {
+              "instanceId": "m3",
+              "pinName": "D"
+            },
+            {
+              "instanceId": "m4",
+              "pinName": "D"
+            },
+            {
+              "instanceId": "out_qb",
+              "pinName": "P"
+            }
+          ],
+          "wireIds": [
+            "w_qb_top",
+            "w_qb_mid",
+            "w_qb_bot",
+            "w_qb_out",
+            "w_gl_top",
+            "w_gl_bot",
+            "w_cross_qb_to_gl"
+          ],
+          "junctionIds": [
+            "j_qb_port",
+            "j_qb_cross",
+            "j_gl"
+          ],
+          "labelIds": []
+        },
+        {
+          "id": "net_GND_2",
+          "name": "GND",
+          "isNamed": true,
+          "isGlobal": true,
+          "pinRefs": [
+            {
+              "instanceId": "m2",
+              "pinName": "S"
+            },
+            {
+              "instanceId": "m4",
+              "pinName": "S"
+            },
+            {
+              "instanceId": "gnd1",
+              "pinName": "GND"
+            }
+          ],
+          "wireIds": [
+            "w_gnd_l",
+            "w_gnd_r"
+          ],
+          "junctionIds": [
+            "j_gnd"
+          ],
+          "labelIds": []
+        },
+        {
+          "id": "net_Q_3",
+          "name": "Q",
+          "isNamed": true,
+          "isGlobal": false,
+          "pinRefs": [
+            {
+              "instanceId": "m1",
+              "pinName": "D"
+            },
+            {
+              "instanceId": "m2",
+              "pinName": "D"
+            },
+            {
+              "instanceId": "m3",
+              "pinName": "G"
+            },
+            {
+              "instanceId": "m4",
+              "pinName": "G"
+            },
+            {
+              "instanceId": "out_q",
+              "pinName": "P"
+            }
+          ],
+          "wireIds": [
+            "w_q_top",
+            "w_q_mid",
+            "w_q_bot",
+            "w_q_out",
+            "w_gr_top",
+            "w_gr_bot",
+            "w_cross_q_to_gr"
+          ],
+          "junctionIds": [
+            "j_q_cross",
+            "j_q_port",
+            "j_gr"
+          ],
+          "labelIds": []
+        },
+        {
+          "id": "net_VDD_4",
+          "name": "VDD",
+          "isNamed": true,
+          "isGlobal": true,
+          "pinRefs": [
+            {
+              "instanceId": "m1",
+              "pinName": "S"
+            },
+            {
+              "instanceId": "m3",
+              "pinName": "S"
+            },
+            {
+              "instanceId": "vdd1",
+              "pinName": "VDD"
+            }
+          ],
+          "wireIds": [
+            "w_vdd_l",
+            "w_vdd_r"
+          ],
+          "junctionIds": [
+            "j_vdd"
+          ],
+          "labelIds": []
+        }
+      ]
+    }
+  ],
+  "customSymbols": [],
+  "settings": {
+    "showPinMarkers": true,
+    "showPinNames": false,
+    "showNetNamesOnWires": false,
+    "showWireCrossHops": false,
+    "showDeviceSizing": false,
+    "displayMode": "minimal",
+    "wireRoutingMode": "orthogonal",
+    "wireCornerMode": "horizontal-first",
+    "colorTheme": "classic-black",
+    "customTheme": {
+      "device": "#111827",
+      "wire": "#111827",
+      "label": "#111827",
+      "pinLabel": "#475569",
+      "annotation": "#111827"
+    },
+    "canvasTheme": "white-paper",
+    "publicationMode": false,
+    "publicationMonochrome": false
+  }
+}
