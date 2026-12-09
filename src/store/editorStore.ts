@@ -28,7 +28,12 @@ import {
 } from '../model/types';
 import { buildPageSettings, createEmptyProject } from '../model/projectFactory';
 import { createId, generateCopiedInstanceName, generateInstanceName } from '../model/id';
-import { getComponentDefinition, syncCustomSymbols } from '../library/symbols';
+import {
+  getComponentDefinition,
+  hasMosStyleVariants,
+  resolveLegacySymbolAlias,
+  syncCustomSymbols,
+} from '../library/symbols';
 import { createSubcircuitCellFromTemplate } from '../library/subcircuitTemplates';
 import {
   fitViewportToBounds,
@@ -124,7 +129,18 @@ function loadStringArray(key: string, fallback: string[]): string[] {
     const raw = window.localStorage.getItem(key);
     if (!raw) return fallback;
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : fallback;
+    if (!Array.isArray(parsed)) return fallback;
+    const seen = new Set<string>();
+    const normalized: string[] = [];
+    for (const item of parsed) {
+      if (typeof item !== 'string') continue;
+      const canonical = resolveLegacySymbolAlias(item)?.componentId ?? item;
+      if (!seen.has(canonical)) {
+        seen.add(canonical);
+        normalized.push(canonical);
+      }
+    }
+    return normalized;
   } catch {
     return fallback;
   }
@@ -315,6 +331,7 @@ export interface EditorStore {
       customParameters?: CustomParameter[];
       showParameters?: boolean;
       displayMode?: MosfetDisplayMode | undefined;
+      symbolStyle?: PmosSymbolStyle | undefined;
       color?: string;
       labelColor?: string;
       pinLabelColor?: string;
@@ -337,6 +354,7 @@ export interface EditorStore {
   ) => void;
   updateWireProperties: (wireId: string, patch: { color?: string }) => void;
   setSelectionColor: (color: string | undefined) => void;
+  setSelectionSymbolStyle: (style: PmosSymbolStyle | undefined) => void;
 
   // History & Cancel
   undo: () => void;
@@ -624,10 +642,10 @@ export const useEditorStore = create<EditorStore>((set, get) => {
     favoriteComponentIds: loadStringArray(FAVORITES_KEY, [
       'nmos',
       'pmos',
-      'pmos_bubble',
       'resistor',
       'capacitor',
       'opamp',
+      'tgate',
       'vdd',
       'gnd',
     ]),
@@ -1091,10 +1109,10 @@ export const useEditorStore = create<EditorStore>((set, get) => {
       updateProjectSettings(
         { pmosStyle },
         pmosStyle === 'arrow'
-          ? 'PMOS symbol: source arrow (analog)'
+          ? 'MOSFET style: source arrows (analog)'
           : pmosStyle === 'bubble'
-            ? 'PMOS symbol: gate bubble (digital)'
-            : 'PMOS symbol: arrow + bubble',
+            ? 'MOSFET style: bubble PMOS / plain NMOS (digital)'
+            : 'MOSFET style: arrow + bubble',
       ),
 
     togglePublicationMode: () => {
@@ -1932,6 +1950,7 @@ export const useEditorStore = create<EditorStore>((set, get) => {
         showParameters:
           'showParameters' in patch ? patch.showParameters : target.showParameters,
         displayMode: 'displayMode' in patch ? patch.displayMode : target.displayMode,
+        symbolStyle: 'symbolStyle' in patch ? patch.symbolStyle : target.symbolStyle,
         color: 'color' in patch ? patch.color : target.color,
         labelColor: 'labelColor' in patch ? patch.labelColor : target.labelColor,
         pinLabelColor: 'pinLabelColor' in patch ? patch.pinLabelColor : target.pinLabelColor,
@@ -2034,6 +2053,26 @@ export const useEditorStore = create<EditorStore>((set, get) => {
         },
         'Change Color',
       );
+    },
+
+    setSelectionSymbolStyle: (style) => {
+      const state = get();
+      const instIds = new Set(
+        state.selection.filter((s) => s.kind === 'instance').map((s) => s.id),
+      );
+      if (instIds.size === 0) return;
+      const cell = state.getActiveCell();
+      let changed = false;
+      const nextInstances = cell.instances.map((inst) => {
+        if (!instIds.has(inst.id)) return inst;
+        const def = getComponentDefinition(inst.componentId);
+        if (!hasMosStyleVariants(def)) return inst;
+        if (inst.symbolStyle === style) return inst;
+        changed = true;
+        return { ...inst, symbolStyle: style };
+      });
+      if (!changed) return;
+      commitCellEdit({ ...cell, instances: nextInstances }, 'Change MOSFET Style');
     },
 
     // =========================================================================

@@ -7,8 +7,8 @@
 ## 1. Unified Grid & Coordinate Rules
 
 - **Base Grid Pitch**: `20` logical world units (configurable to `10` fine or `40` coarse).
-- **Strict Pin Alignment**: Every pin across all **101 built-in symbols** and every generated Custom Symbol sits strictly on an integer multiple of `20` units (`|pin.x % 20| === 0`, `|pin.y % 20| === 0`). Verified automatically by `src/library/symbols.test.ts`.
-- **PMOS Drawing Conventions**: Supports both classic analog source-arrow PMOS (`pmos`, default `pmosStyle: 'arrow'`) and gate-inversion-bubble PMOS — either globally via `View → PMOS Symbol Convention` (`arrow | bubble | both`) or per-instance via the dedicated `pmos_bubble` (`PMOS ○`) and `pmos4_bubble` (`PMOS4 ○`) library symbols. Pin coordinates (`G`, `S`, `D`, `B`) never change between conventions.
+- **Strict Pin Alignment**: Every pin across all **99 built-in symbols** and every generated Custom Symbol sits strictly on an integer multiple of `20` units (`|pin.x % 20| === 0`, `|pin.y % 20| === 0`). Verified automatically by `src/library/symbols.test.ts`.
+- **MOSFET Drawing Conventions**: Uses single canonical `nmos`, `pmos`, `nmos4`, `pmos4`, `dep_nmos`, and `dep_pmos` symbols with zero library duplication. Switch project-wide between classic analog source arrows (`pmosStyle: 'arrow'`), digital gate-bubble PMOS / arrowless NMOS (`'bubble'`), or both (`'both'`) via the Transistors sidebar pill (`Arrows | ○ / Plain`), `View → MOSFET Symbol Convention`, or Properties panel — and optionally override `symbolStyle` on any individual MOSFET instance. Pin coordinates (`G`, `S`, `D`, `B`) never change between conventions.
 - **Origin Symmetry**:
   - Two-terminal vertical passives (`R`, `C`, `L`, Diodes, Sources) center symmetrically at `(0, 0)` with pins at `(0, -40)` and `(0, +40)` (total height `80` units).
   - MOSFETs and BJTs share a unified `64 × 80` body footprint (`G/B` at `(-40, 0)`, top terminal `D/S/C` at `(20, -40)`, bottom terminal `S/D/E` at `(20, +40)`). Stacking a PMOS above an NMOS aligns their drains (`x = 20`) and gates (`x = -40`) cleanly along a single vertical axis.

@@ -11,6 +11,7 @@ import {
 import {
   getComponentDefinition,
   resolveComponentGeometry,
+  resolveInstanceSymbolStyle,
 } from '../library/symbols';
 import {
   findNearestPin,
@@ -1232,7 +1233,7 @@ export const SchematicCanvas: React.FC<SchematicCanvasProps> = ({ canvasSizeRef 
                 selected={selectedSet.has(`instance:${inst.id}`)}
                 showPinMarkers={settings.showPinMarkers}
                 displayMode={settings.displayMode}
-                pmosStyle={settings.pmosStyle}
+                pmosStyle={resolveInstanceSymbolStyle(inst.symbolStyle, settings.pmosStyle)}
                 colors={instColors}
                 surfaceFill={canvasColors.sheetFill}
                 publicationMode={pubMode}
@@ -1521,7 +1522,10 @@ export const SchematicCanvas: React.FC<SchematicCanvasProps> = ({ canvasSizeRef 
                         ghost
                         showPinMarkers={false}
                         displayMode={settings.displayMode}
-                pmosStyle={settings.pmosStyle}
+                        pmosStyle={resolveInstanceSymbolStyle(
+                          ghostInst.symbolStyle,
+                          settings.pmosStyle,
+                        )}
                         colors={resolveInstanceColors(ghostInst, def, settings)}
                         surfaceFill={canvasColors.sheetFill}
                       />

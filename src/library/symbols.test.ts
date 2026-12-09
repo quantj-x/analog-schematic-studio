@@ -6,7 +6,9 @@ import {
   formatInstanceParamSummary,
   getAllComponentDefinitions,
   getComponentDefinition,
+  hasMosStyleVariants,
   resolveComponentGeometry,
+  resolveInstanceSymbolStyle,
   shouldShowInstanceParams,
   syncCustomSymbols,
 } from './symbols';
@@ -135,17 +137,20 @@ describe('Component Symbol Library', () => {
 
   it('provides expanded unified symbol library across all 11 categories with consistent MOSFET geometry (Test A & E)', () => {
     // Pin exact built-in symbol count and version sync with package.json so docs never drift
-    expect(COMPONENT_LIBRARY.length).toBe(101);
+    expect(COMPONENT_LIBRARY.length).toBe(99);
     expect(APP_VERSION).toBe(pkg.version);
     for (const cat of COMPONENT_CATEGORIES) {
       const count = COMPONENT_LIBRARY.filter((c) => c.category === cat.id).length;
       expect(count, `Category ${cat.id} should be populated`).toBeGreaterThan(0);
     }
 
+    // Deduplicated library: no redundant nmos_plain / pmos_bubble / pmos4_bubble entries in catalog
+    expect(COMPONENT_LIBRARY.some((c) => c.id === 'nmos_plain')).toBe(false);
+    expect(COMPONENT_LIBRARY.some((c) => c.id === 'pmos_bubble')).toBe(false);
+    expect(COMPONENT_LIBRARY.some((c) => c.id === 'pmos4_bubble')).toBe(false);
+
     // Key new research & analog block symbols exist
     for (const id of [
-      'pmos_bubble',
-      'pmos4_bubble',
       'dep_nmos',
       'dep_pmos',
       'jfet_n',
@@ -285,27 +290,42 @@ describe('Component Symbol Library', () => {
     expect(casG.pinToNet['m1:S']).toBe(casG.pinToNet['gnd:GND']);
   });
 
-  it('supports dedicated gate-bubble PMOS symbols alongside project PMOS convention switching', () => {
+  it('switches canonical MOSFET symbols cleanly between analog arrows and digital bubble/plain styles with legacy alias support', () => {
+    const nmos = getComponentDefinition('nmos')!;
     const pmos = getComponentDefinition('pmos')!;
-    const pmosBubble = getComponentDefinition('pmos_bubble')!;
     const pmos4 = getComponentDefinition('pmos4')!;
-    const pmos4Bubble = getComponentDefinition('pmos4_bubble')!;
+    const nmos4 = getComponentDefinition('nmos4')!;
+    const resistor = getComponentDefinition('resistor')!;
 
-    // Identical pin positions, bounds, and SPICE pin ordering
-    expect(pmosBubble.pins).toEqual(pmos.pins);
-    expect(pmosBubble.bounds).toEqual(pmos.bounds);
-    expect(pmosBubble.spicePinOrder).toEqual(pmos.spicePinOrder);
-    expect(pmos4Bubble.pins).toEqual(pmos4.pins);
-    expect(pmos4Bubble.bounds).toEqual(pmos4.bounds);
+    // Only style-variant MOSFETs expose per-instance symbolStyle override
+    expect(hasMosStyleVariants(nmos)).toBe(true);
+    expect(hasMosStyleVariants(pmos)).toBe(true);
+    expect(hasMosStyleVariants(pmos4)).toBe(true);
+    expect(hasMosStyleVariants(nmos4)).toBe(false);
+    expect(hasMosStyleVariants(resistor)).toBe(false);
 
-    // Dedicated bubble PMOS always shows its gate circle and no source arrow regardless of global pmosStyle
-    for (const style of ['arrow', 'bubble', 'both'] as const) {
-      const prims = filterPrimitivesForStyle(pmosBubble.primitives, style);
-      expect(prims.some((p) => p.kind === 'circle' && p.cx === -12.5)).toBe(true);
-      expect(prims.some((p) => p.kind === 'polygon')).toBe(false);
-    }
+    // Per-instance style overrides project style when set, otherwise inherits
+    expect(resolveInstanceSymbolStyle(undefined, 'arrow')).toBe('arrow');
+    expect(resolveInstanceSymbolStyle(undefined, 'bubble')).toBe('bubble');
+    expect(resolveInstanceSymbolStyle('bubble', 'arrow')).toBe('bubble');
+    expect(resolveInstanceSymbolStyle('arrow', 'bubble')).toBe('arrow');
 
-    // Project-wide pmosStyle switches classic 3T PMOS cleanly between analog arrow, digital bubble, and both
+    // Legacy IDs resolve safely to canonical symbols so older schematics never fail lookup
+    expect(getComponentDefinition('nmos_plain')?.id).toBe('nmos');
+    expect(getComponentDefinition('pmos_bubble')?.id).toBe('pmos');
+    expect(getComponentDefinition('pmos4_bubble')?.id).toBe('pmos4');
+
+    // Project/instance pmosStyle switches canonical 3T NMOS and PMOS symmetrically:
+    // - 'arrow': both have source arrows, no gate bubble
+    // - 'bubble': digital pair — PMOS shows gate bubble without arrow, NMOS hides source arrow
+    // - 'both': PMOS shows both bubble and arrow, NMOS shows source arrow
+    const nmosArrow = filterPrimitivesForStyle(nmos.primitives, 'arrow');
+    expect(nmosArrow.some((p) => p.kind === 'polygon')).toBe(true);
+    const nmosBubbleMode = filterPrimitivesForStyle(nmos.primitives, 'bubble');
+    expect(nmosBubbleMode.some((p) => p.kind === 'polygon')).toBe(false);
+    const nmosBoth = filterPrimitivesForStyle(nmos.primitives, 'both');
+    expect(nmosBoth.some((p) => p.kind === 'polygon')).toBe(true);
+
     const arrowPrims = filterPrimitivesForStyle(pmos.primitives, 'arrow');
     expect(arrowPrims.some((p) => p.kind === 'circle')).toBe(false);
     expect(arrowPrims.some((p) => p.kind === 'polygon')).toBe(true);
@@ -317,5 +337,13 @@ describe('Component Symbol Library', () => {
     const bothPrims = filterPrimitivesForStyle(pmos.primitives, 'both');
     expect(bothPrims.some((p) => p.kind === 'circle')).toBe(true);
     expect(bothPrims.some((p) => p.kind === 'polygon')).toBe(true);
+
+    // 4T PMOS toggles gate bubble cleanly while keeping its bulk diode arrow
+    const pmos4Arrow = filterPrimitivesForStyle(pmos4.primitives, 'arrow');
+    expect(pmos4Arrow.some((p) => p.kind === 'circle')).toBe(false);
+    expect(pmos4Arrow.some((p) => p.kind === 'polygon')).toBe(true);
+    const pmos4Bubble = filterPrimitivesForStyle(pmos4.primitives, 'bubble');
+    expect(pmos4Bubble.some((p) => p.kind === 'circle')).toBe(true);
+    expect(pmos4Bubble.some((p) => p.kind === 'polygon')).toBe(true);
   });
 });

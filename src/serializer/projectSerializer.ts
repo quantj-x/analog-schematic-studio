@@ -11,6 +11,7 @@ import {
   NetLabel,
   PageOrientation,
   PagePreset,
+  PmosSymbolStyle,
   Project,
   PROJECT_FORMAT,
   Rotation,
@@ -23,7 +24,11 @@ import {
   createDefaultProjectSettings,
 } from '../model/projectFactory';
 import { computeConnectivity } from '../connectivity/connectivityEngine';
-import { getComponentDefinition, syncCustomSymbols } from '../library/symbols';
+import {
+  getComponentDefinition,
+  resolveLegacySymbolAlias,
+  syncCustomSymbols,
+} from '../library/symbols';
 
 export const AUTOSAVE_STORAGE_KEY = 'analog-schematic-studio:autosave:v1';
 
@@ -76,6 +81,11 @@ function parseRotation(val: unknown): Rotation {
 
 function parseDisplayMode(val: unknown): MosfetDisplayMode | undefined {
   if (val === 'minimal' || val === 'annotated' || val === 'full') return val;
+  return undefined;
+}
+
+function parsePmosStyle(val: unknown): PmosSymbolStyle | undefined {
+  if (val === 'arrow' || val === 'bubble' || val === 'both') return val;
   return undefined;
 }
 
@@ -181,10 +191,14 @@ function validateCell(raw: unknown, idx: number): Cell | string {
           .map((cp) => ({ key: String(cp.key), value: String(cp.value ?? '') }))
       : [];
 
+    const legacyAlias = resolveLegacySymbolAlias(item.componentId);
+    const canonicalComponentId = legacyAlias?.componentId ?? item.componentId;
+    const symbolStyle = parsePmosStyle(item.symbolStyle) ?? legacyAlias?.symbolStyle;
+
     instances.push({
       id: item.id,
       name: typeof item.name === 'string' ? item.name : item.id,
-      componentId: item.componentId,
+      componentId: canonicalComponentId,
       position: { x: item.position.x, y: item.position.y },
       rotation: parseRotation(item.rotation),
       mirrorX: Boolean(item.mirrorX),
@@ -194,6 +208,7 @@ function validateCell(raw: unknown, idx: number): Cell | string {
       showParameters:
         typeof item.showParameters === 'boolean' ? item.showParameters : undefined,
       displayMode: parseDisplayMode(item.displayMode),
+      symbolStyle,
       color: typeof item.color === 'string' && item.color.trim() ? item.color : undefined,
       labelColor:
         typeof item.labelColor === 'string' && item.labelColor.trim()

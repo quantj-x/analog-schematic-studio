@@ -201,7 +201,7 @@ const GATE_PARAMS = (defaultModel: string) => [
 
 const CORE_BUILTIN_SYMBOLS: ComponentDefinition[] = [
   // =========================================================================
-  // 1. TRANSISTORS (12 — MOSFET 3T/4T + Gate-Bubble PMOS, Depletion MOS, BJT, JFET)
+  // 1. TRANSISTORS (10 — MOSFET 3T/4T, Depletion MOS, BJT, JFET)
   // =========================================================================
   {
     id: 'nmos',
@@ -210,8 +210,8 @@ const CORE_BUILTIN_SYMBOLS: ComponentDefinition[] = [
     category: 'transistors',
     deviceClass: 'mos',
     referencePrefix: 'M',
-    description: '3-terminal N-channel MOSFET (Razavi textbook style, outward source arrow, implicit bulk VSS)',
-    keywords: ['mosfet', 'nfet', 'transistor', 'cmos'],
+    description: '3-terminal N-channel MOSFET (analog source arrow or digital plain/no-arrow per MOSFET style, implicit bulk VSS)',
+    keywords: ['mosfet', 'nfet', 'transistor', 'cmos', 'plain', 'no arrow', 'digital'],
     spicePinOrder: ['D', 'G', 'S', 'B'],
     implicitBulkNet: 'VSS',
     bounds: { x: -40, y: -40, width: 64, height: 80 },
@@ -238,6 +238,7 @@ const CORE_BUILTIN_SYMBOLS: ComponentDefinition[] = [
         ],
         fill: 'currentColor',
         strokeWidth: 0.8,
+        styleVariant: 'nmos-arrow',
       },
     ],
     parameterSchema: MOSFET_PARAMS_3T('NMOS', '1u', 'VSS'),
@@ -250,8 +251,8 @@ const CORE_BUILTIN_SYMBOLS: ComponentDefinition[] = [
     category: 'transistors',
     deviceClass: 'mos',
     referencePrefix: 'M',
-    description: '3-terminal P-channel MOSFET (source on top; analog source arrow or digital gate bubble per project PMOS style)',
-    keywords: ['mosfet', 'pfet', 'transistor', 'cmos'],
+    description: '3-terminal P-channel MOSFET (source on top; analog source arrow or digital gate bubble per MOSFET style)',
+    keywords: ['mosfet', 'pfet', 'transistor', 'cmos', 'bubble', 'circle', 'digital'],
     spicePinOrder: ['D', 'G', 'S', 'B'],
     implicitBulkNet: 'VDD',
     bounds: { x: -40, y: -40, width: 64, height: 80 },
@@ -280,37 +281,6 @@ const CORE_BUILTIN_SYMBOLS: ComponentDefinition[] = [
         strokeWidth: 0.8,
         styleVariant: 'pmos-arrow',
       },
-      { kind: 'line', x1: 0, y1: 16, x2: 20, y2: 16 },
-      { kind: 'line', x1: 20, y1: 16, x2: 20, y2: 40 },
-    ],
-    parameterSchema: MOSFET_PARAMS_3T('PMOS', '2u', 'VDD'),
-    defaultParameters: { model: 'PMOS', w: '2u', l: '0.18u', m: '1', nf: '1', implicitBulk: 'VDD' },
-  },
-  {
-    id: 'pmos_bubble',
-    displayName: 'PMOS (3-Terminal, Gate Bubble)',
-    shortName: 'PMOS ○',
-    category: 'transistors',
-    deviceClass: 'mos',
-    referencePrefix: 'M',
-    description: '3-terminal P-channel MOSFET denoted by a gate inversion circle (bubble) without source arrow',
-    keywords: ['pmos', 'pfet', 'bubble', 'circle', 'digital', 'cmos', 'mosfet', 'transistor'],
-    spicePinOrder: ['D', 'G', 'S', 'B'],
-    implicitBulkNet: 'VDD',
-    bounds: { x: -40, y: -40, width: 64, height: 80 },
-    labelAnchor: { x: 26, y: 4 },
-    pins: [
-      { name: 'G', position: { x: -40, y: 0 }, direction: 'west', label: 'G' },
-      { name: 'S', position: { x: 20, y: -40 }, direction: 'north', label: 'S' },
-      { name: 'D', position: { x: 20, y: 40 }, direction: 'south', label: 'D' },
-    ],
-    primitives: [
-      { kind: 'line', x1: -40, y1: 0, x2: -17, y2: 0 },
-      { kind: 'circle', cx: -12.5, cy: 0, r: 4.5, fill: '#FFFFFF' },
-      { kind: 'line', x1: -8, y1: -18, x2: -8, y2: 18, strokeWidth: 1.8 },
-      { kind: 'line', x1: 0, y1: -20, x2: 0, y2: 20, strokeWidth: 1.8 },
-      { kind: 'line', x1: 0, y1: -16, x2: 20, y2: -16 },
-      { kind: 'line', x1: 20, y1: -16, x2: 20, y2: -40 },
       { kind: 'line', x1: 0, y1: 16, x2: 20, y2: 16 },
       { kind: 'line', x1: 20, y1: 16, x2: 20, y2: 40 },
     ],
@@ -367,8 +337,8 @@ const CORE_BUILTIN_SYMBOLS: ComponentDefinition[] = [
     category: 'transistors',
     deviceClass: 'mos',
     referencePrefix: 'M',
-    description: '4-terminal enhancement P-channel MOSFET with explicit Bulk (B); optional digital gate bubble',
-    keywords: ['mosfet', '4-terminal', 'bulk', 'body'],
+    description: '4-terminal enhancement P-channel MOSFET with explicit Bulk (B); optional digital gate bubble per MOSFET style',
+    keywords: ['mosfet', '4-terminal', 'bulk', 'body', 'bubble', 'circle', 'digital'],
     spicePinOrder: ['D', 'G', 'S', 'B'],
     bounds: { x: -40, y: -40, width: 80, height: 80 },
     labelAnchor: { x: 26, y: -20 },
@@ -382,50 +352,6 @@ const CORE_BUILTIN_SYMBOLS: ComponentDefinition[] = [
       { kind: 'line', x1: -40, y1: 0, x2: -17, y2: 0 },
       { kind: 'line', x1: -17, y1: 0, x2: -8, y2: 0, styleVariant: 'pmos-nobubble' },
       { kind: 'circle', cx: -12.5, cy: 0, r: 4.5, fill: '#FFFFFF', styleVariant: 'pmos-bubble' },
-      { kind: 'line', x1: -8, y1: -18, x2: -8, y2: 18, strokeWidth: 1.8 },
-      { kind: 'line', x1: 0, y1: -20, x2: 0, y2: -10, strokeWidth: 1.8 },
-      { kind: 'line', x1: 0, y1: -5, x2: 0, y2: 5, strokeWidth: 1.8 },
-      { kind: 'line', x1: 0, y1: 10, x2: 0, y2: 20, strokeWidth: 1.8 },
-      { kind: 'line', x1: 0, y1: -16, x2: 20, y2: -16 },
-      { kind: 'line', x1: 20, y1: -16, x2: 20, y2: -40 },
-      { kind: 'line', x1: 0, y1: 16, x2: 20, y2: 16 },
-      { kind: 'line', x1: 20, y1: 16, x2: 20, y2: 40 },
-      { kind: 'line', x1: 0, y1: 0, x2: 40, y2: 0 },
-      {
-        kind: 'polygon',
-        points: [
-          { x: 15, y: 0 },
-          { x: 6, y: -4 },
-          { x: 6, y: 4 },
-        ],
-        fill: 'currentColor',
-        strokeWidth: 0.8,
-      },
-    ],
-    parameterSchema: MOSFET_PARAMS_4T('PMOS', '2u'),
-    defaultParameters: { model: 'PMOS', w: '2u', l: '0.18u', m: '1', nf: '1' },
-  },
-  {
-    id: 'pmos4_bubble',
-    displayName: 'PMOS (4-Terminal, Gate Bubble)',
-    shortName: 'PMOS4 ○',
-    category: 'transistors',
-    deviceClass: 'mos',
-    referencePrefix: 'M',
-    description: '4-terminal enhancement P-channel MOSFET with gate inversion circle (bubble) and explicit Bulk (B)',
-    keywords: ['pmos', 'pmos4', 'pfet', 'bubble', 'circle', '4-terminal', 'bulk', 'body', 'mosfet'],
-    spicePinOrder: ['D', 'G', 'S', 'B'],
-    bounds: { x: -40, y: -40, width: 80, height: 80 },
-    labelAnchor: { x: 26, y: -20 },
-    pins: [
-      { name: 'G', position: { x: -40, y: 0 }, direction: 'west', label: 'G' },
-      { name: 'S', position: { x: 20, y: -40 }, direction: 'north', label: 'S' },
-      { name: 'D', position: { x: 20, y: 40 }, direction: 'south', label: 'D' },
-      { name: 'B', position: { x: 40, y: 0 }, direction: 'east', label: 'B' },
-    ],
-    primitives: [
-      { kind: 'line', x1: -40, y1: 0, x2: -17, y2: 0 },
-      { kind: 'circle', cx: -12.5, cy: 0, r: 4.5, fill: '#FFFFFF' },
       { kind: 'line', x1: -8, y1: -18, x2: -8, y2: 18, strokeWidth: 1.8 },
       { kind: 'line', x1: 0, y1: -20, x2: 0, y2: -10, strokeWidth: 1.8 },
       { kind: 'line', x1: 0, y1: -5, x2: 0, y2: 5, strokeWidth: 1.8 },
@@ -485,6 +411,7 @@ const CORE_BUILTIN_SYMBOLS: ComponentDefinition[] = [
         ],
         fill: 'currentColor',
         strokeWidth: 0.8,
+        styleVariant: 'nmos-arrow',
       },
     ],
     parameterSchema: MOSFET_PARAMS_3T('DNMOS', '1u', 'VSS'),
@@ -2065,8 +1992,40 @@ export function getAllComponentDefinitions(): ComponentDefinition[] {
 // Keep backwards-compatible export name used by existing tests & modules
 export const COMPONENT_LIBRARY: ComponentDefinition[] = BUILTIN_COMPONENT_LIBRARY;
 
+/**
+ * Legacy aliases for deduplicated MOSFET variants so older saved JSON projects
+ * and cached favorite lists resolve seamlessly to canonical symbols with the
+ * matching per-instance symbolStyle override.
+ */
+export const LEGACY_SYMBOL_ALIASES: Record<
+  string,
+  { componentId: string; symbolStyle: PmosSymbolStyle }
+> = {
+  nmos_plain: { componentId: 'nmos', symbolStyle: 'bubble' },
+  pmos_bubble: { componentId: 'pmos', symbolStyle: 'bubble' },
+  pmos4_bubble: { componentId: 'pmos4', symbolStyle: 'bubble' },
+};
+
+export function resolveLegacySymbolAlias(
+  componentId: string,
+): { componentId: string; symbolStyle: PmosSymbolStyle } | undefined {
+  return LEGACY_SYMBOL_ALIASES[componentId];
+}
+
 export function getComponentDefinition(componentId: string): ComponentDefinition | undefined {
-  return CUSTOM_MAP.get(componentId) ?? BUILTIN_MAP.get(componentId);
+  const canonicalId = LEGACY_SYMBOL_ALIASES[componentId]?.componentId ?? componentId;
+  return CUSTOM_MAP.get(canonicalId) ?? BUILTIN_MAP.get(canonicalId);
+}
+
+export function hasMosStyleVariants(def: ComponentDefinition | undefined): boolean {
+  return Boolean(def?.primitives.some((p) => p.styleVariant));
+}
+
+export function resolveInstanceSymbolStyle(
+  instanceStyle: PmosSymbolStyle | undefined,
+  projectStyle: PmosSymbolStyle | undefined,
+): PmosSymbolStyle {
+  return instanceStyle ?? projectStyle ?? 'arrow';
 }
 
 export function resolveComponentGeometry(
@@ -2100,6 +2059,7 @@ export function filterPrimitivesForStyle(
       case 'pmos-nobubble':
         return pmosStyle === 'arrow';
       case 'pmos-arrow':
+      case 'nmos-arrow':
         return pmosStyle === 'arrow' || pmosStyle === 'both';
       default:
         return true;

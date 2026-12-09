@@ -14,6 +14,7 @@ import {
   filterPrimitivesForStyle,
   getComponentDefinition,
   resolveComponentGeometry,
+  resolveInstanceSymbolStyle,
 } from '../library/symbols';
 import {
   DEFAULT_SCHEMATIC_INK,
@@ -380,8 +381,9 @@ export function renderFormalSchematicSvg(
     );
 
     if (geo.primitives.length > 0) {
+      const style = resolveInstanceSymbolStyle(inst.symbolStyle, settings.pmosStyle);
       parts.push(`<g transform="${transform}">`);
-      for (const prim of filterPrimitivesForStyle(geo.primitives, settings.pmosStyle)) {
+      for (const prim of filterPrimitivesForStyle(geo.primitives, style)) {
         parts.push(renderPrimitiveSvg(prim, colors.stroke));
       }
       parts.push('</g>');

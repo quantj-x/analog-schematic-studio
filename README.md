@@ -6,8 +6,8 @@ An open-source, browser-based **Analog CMOS Circuit Schematic Editor** combining
 
 ## Key Capabilities
 
-- **Unified 20-Unit Symbol Library — 101 Built-in Symbols (11 Categories)**:
-  - **Transistors (12)**: NMOS & PMOS (3T/4T), dedicated **Gate-Bubble PMOS (`PMOS ○`, `PMOS4 ○`)** alongside analog source-arrow PMOS, Depletion NMOS/PMOS, NPN/PNP BJTs, and N/P JFETs — plus a project-wide **PMOS Symbol Convention** toggle (`Source arrow`, `Gate bubble`, or `Arrow + bubble`).
+- **Unified 20-Unit Symbol Library — 99 Built-in Symbols (11 Categories)**:
+  - **Transistors (10)**: Canonical, zero-duplicate `NMOS` & `PMOS` (3T/4T), Depletion NMOS/PMOS, NPN/PNP BJTs, and N/P JFETs — with a 1-click **MOSFET Symbol Convention** switcher (`Arrows (Analog)` vs `○ / Plain (Digital)` vs `Arrow + bubble`) in the Transistors panel, `View` menu, and Properties inspector, plus optional per-instance `MOSFET Symbol Style` overrides.
   - **Passives & Diodes (12)**, **Logic Gates (14)**, **Amplifiers (11)**, **Comparators (4)**, **Analog Building Blocks (11)**, **Switches & Transmission Gates (8)**, **Latches & Flip-Flops (10)**, **DRAM Circuits — BLSA, OCSA, Precharge, EQ, 1T1C (5)**, **Sources & Power (9)**, and **Ports, Text & LaTeX Math (5)**.
   - **Favorites**, **Recently Used**, **Custom Symbol Studio** (create or import/export grid-aligned symbol JSON), and **22 Editable Hierarchical Subcircuits** (`E` to descend into faithful transistor/gate-level internals, `Shift+E` to return).
 - **Three MOSFET Display Modes**:
@@ -46,8 +46,8 @@ npm run build      # Build static production bundle (dist/)
 
 ## Documentation
 
-- [`docs/SYMBOL_GEOMETRY_SPEC.md`](./docs/SYMBOL_GEOMETRY_SPEC.md) — Unified 20-unit symbol geometry, PMOS conventions, circular pin grammar & Annotation Layout Engine
-- [`docs/COMPONENT_LIBRARY.md`](./docs/COMPONENT_LIBRARY.md) — Complete 101-symbol catalog, 22 hierarchical subcircuits & Custom Symbol Studio
+- [`docs/SYMBOL_GEOMETRY_SPEC.md`](./docs/SYMBOL_GEOMETRY_SPEC.md) — Unified 20-unit symbol geometry, MOSFET conventions, circular pin grammar & Annotation Layout Engine
+- [`docs/COMPONENT_LIBRARY.md`](./docs/COMPONENT_LIBRARY.md) — Complete 99-symbol catalog, 22 hierarchical subcircuits & Custom Symbol Studio
 - [`docs/WIRE_ROUTING_AND_CONNECTIVITY.md`](./docs/WIRE_ROUTING_AND_CONNECTIVITY.md) — 90° / 45° / Straight routing, Crossing vs. Junction topology & rubber-banding
 - [`docs/LATEX_LABELS.md`](./docs/LATEX_LABELS.md) — Pure-vector LaTeX syntax guide & inline editing
 - [`docs/EXPORT_GUIDE.md`](./docs/EXPORT_GUIDE.md) — Publication Mode, Color Themes & High-Res 150–2400 PPI PNG / SVG / PDF export

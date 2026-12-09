@@ -140,6 +140,7 @@ describe('ProjectSerializer (Tests F, G & I)', () => {
       parameters: { model: 'nch_18', w: '4u', l: '0.18u', m: '2', nf: '4', implicitBulk: 'VSS' },
       customParameters: [{ key: 'sa', value: '0.5u' }],
       displayMode: 'full',
+      symbolStyle: 'arrow',
       color: '#7C3AED',
       labelColor: '#0F766E',
       pinLabelColor: '#1D4ED8',
@@ -190,6 +191,7 @@ describe('ProjectSerializer (Tests F, G & I)', () => {
     expect(outCell.page.physicalWidthMm).toBe(297);
     expect(outCell.instances[0].name).toBe('M_{1}');
     expect(outCell.instances[0].displayMode).toBe('full');
+    expect(outCell.instances[0].symbolStyle).toBe('arrow');
     expect(outCell.instances[0].color).toBe('#7C3AED');
     expect(outCell.instances[0].labelColor).toBe('#0F766E');
     expect(outCell.instances[0].pinLabelColor).toBe('#1D4ED8');
@@ -245,6 +247,55 @@ describe('ProjectSerializer (Tests F, G & I)', () => {
     const { svg } = renderFormalSchematicSvg(cell, graph, { settings: proj.settings });
     const xmlDoc = new DOMParser().parseFromString(svg, 'image/svg+xml');
     expect(xmlDoc.querySelector('parsererror')).toBeNull();
+  });
+
+  it('migrates legacy nmos_plain / pmos_bubble / pmos4_bubble IDs to canonical symbols with symbolStyle: bubble', () => {
+    const project = createEmptyProject('Legacy Aliases');
+    project.cells[0].instances.push(
+      {
+        id: 'm_n',
+        name: 'M1',
+        componentId: 'nmos_plain',
+        position: { x: 100, y: 200 },
+        rotation: 0,
+        mirrorX: false,
+        mirrorY: false,
+        parameters: { model: 'NMOS', w: '1u', l: '0.18u' },
+        customParameters: [],
+      },
+      {
+        id: 'm_p',
+        name: 'M2',
+        componentId: 'pmos_bubble',
+        position: { x: 100, y: 80 },
+        rotation: 0,
+        mirrorX: false,
+        mirrorY: false,
+        parameters: { model: 'PMOS', w: '2u', l: '0.18u' },
+        customParameters: [],
+      },
+      {
+        id: 'm_p4',
+        name: 'M3',
+        componentId: 'pmos4_bubble',
+        position: { x: 240, y: 80 },
+        rotation: 0,
+        mirrorX: false,
+        mirrorY: false,
+        parameters: { model: 'PMOS', w: '2u', l: '0.18u' },
+        customParameters: [],
+      },
+    );
+    const parsed = parseProjectJson(serializeProject(project));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    const insts = parsed.project.cells[0].instances;
+    expect(insts[0].componentId).toBe('nmos');
+    expect(insts[0].symbolStyle).toBe('bubble');
+    expect(insts[1].componentId).toBe('pmos');
+    expect(insts[1].symbolStyle).toBe('bubble');
+    expect(insts[2].componentId).toBe('pmos4');
+    expect(insts[2].symbolStyle).toBe('bubble');
   });
 
   it('rejects invalid JSON or unsupported schema versions with clear errors', () => {

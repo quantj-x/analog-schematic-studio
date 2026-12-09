@@ -97,12 +97,13 @@ export interface PinDefinition {
 
 /**
  * Optional rendering variant used by symbols that support several drawing conventions.
- * - 'pmos-bubble'   : drawn when PMOS style is 'bubble' or 'both' (gate inversion circle)
- * - 'pmos-nobubble' : drawn only when PMOS style is 'arrow' (gate lead extension replacing the bubble)
- * - 'pmos-arrow'    : drawn when PMOS style is 'arrow' or 'both' (source polarity arrow)
+ * - 'pmos-bubble'   : drawn when MOSFET style is 'bubble' or 'both' (gate inversion circle)
+ * - 'pmos-nobubble' : drawn only when MOSFET style is 'arrow' (gate lead extension replacing the bubble)
+ * - 'pmos-arrow'    : drawn when MOSFET style is 'arrow' or 'both' (PMOS source polarity arrow)
+ * - 'nmos-arrow'    : drawn when MOSFET style is 'arrow' or 'both' (NMOS source polarity arrow; hidden in digital 'bubble' style)
  * Pins never depend on the variant, so connectivity is identical in every style.
  */
-export type SymbolStyleVariant = 'pmos-bubble' | 'pmos-nobubble' | 'pmos-arrow';
+export type SymbolStyleVariant = 'pmos-bubble' | 'pmos-nobubble' | 'pmos-arrow' | 'nmos-arrow';
 
 /** PMOS drawing convention: analog source arrow (Razavi), digital gate bubble, or both. */
 export type PmosSymbolStyle = 'arrow' | 'bubble' | 'both';
@@ -243,6 +244,8 @@ export interface ComponentInstance {
   showParameters?: boolean;
   /** Per-instance MOSFET/device display override (overrides global displayMode when set) */
   displayMode?: MosfetDisplayMode;
+  /** Optional per-instance MOSFET symbol style override (undefined = inherit project pmosStyle) */
+  symbolStyle?: PmosSymbolStyle;
   /** Optional custom symbol stroke color */
   color?: string;
   /** Optional independent component label color */

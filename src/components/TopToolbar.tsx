@@ -371,11 +371,11 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
                   </button>
                 ))}
                 <div className="menu-sep" />
-                <div className="menu-section-label">PMOS Symbol Convention</div>
+                <div className="menu-section-label">MOSFET Symbol Convention</div>
                 {(
                   [
-                    ['arrow', 'Source arrow (analog textbook)'],
-                    ['bubble', 'Gate bubble (digital)'],
+                    ['arrow', 'Source arrows (analog textbook)'],
+                    ['bubble', 'Bubble PMOS / plain NMOS (digital)'],
                     ['both', 'Arrow + bubble'],
                   ] as Array<[PmosSymbolStyle, string]>
                 ).map(([style, label]) => (
@@ -491,10 +491,13 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
                   <span>NMOS (3-Terminal)</span>
                 </button>
                 <button onClick={() => closeAnd(() => store().startPlaceInstance('pmos'))}>
-                  <span>PMOS (3-Terminal, Arrow)</span>
+                  <span>PMOS (3-Terminal)</span>
                 </button>
-                <button onClick={() => closeAnd(() => store().startPlaceInstance('pmos_bubble'))}>
-                  <span>PMOS (3-Terminal, Gate Bubble)</span>
+                <button onClick={() => closeAnd(() => store().startPlaceInstance('nmos4'))}>
+                  <span>NMOS (4-Terminal)</span>
+                </button>
+                <button onClick={() => closeAnd(() => store().startPlaceInstance('pmos4'))}>
+                  <span>PMOS (4-Terminal)</span>
                 </button>
                 <button onClick={() => closeAnd(() => store().startPlaceInstance('opamp'))}>
                   <span>Op-Amp / OTA</span>

@@ -1,14 +1,14 @@
-# Component Symbol Library Reference (101 Built-in Symbols + Custom Studio)
+# Component Symbol Library Reference (99 Built-in Symbols + Custom Studio)
 
 All built-in symbols live in [`src/library/symbols.ts`](../src/library/symbols.ts) and [`src/library/analogBlocks.ts`](../src/library/analogBlocks.ts) and adhere strictly to the **20-unit unified Symbol Geometry System** (`docs/SYMBOL_GEOMETRY_SPEC.md`).
 
 ---
 
-## 1. Complete Categorized Catalog (11 Categories · 101 Symbols + Net Label)
+## 1. Complete Categorized Catalog (11 Categories · 99 Symbols + Net Label)
 
 | Category | Count | Symbols (Short Codes / Names) |
 |---|---|---|
-| **1. Transistors** | 12 | `NMOS` (3T), `PMOS` (3T, follows project PMOS convention — source arrow by default), **`PMOS ○`** (3T dedicated Gate-Bubble PMOS), `NMOS4` (4T), `PMOS4` (4T), **`PMOS4 ○`** (4T dedicated Gate-Bubble PMOS), `DNMOS` (Depletion NMOS), `DPMOS` (Depletion PMOS), `NPN`, `PNP`, `NJFET`, `PJFET` |
+| **1. Transistors** | 10 | `NMOS` (3T, source arrow or plain/no-arrow), `PMOS` (3T, source arrow or gate bubble), `NMOS4` (4T), `PMOS4` (4T, optional gate bubble), `DNMOS` (Depletion NMOS), `DPMOS` (Depletion PMOS), `NPN`, `PNP`, `NJFET`, `PJFET` |
 | **2. Passive & Diodes** | 12 | `RES`, `VRES` (Variable R), `POT` (Potentiometer), `CAP`, `CPOL` (Polarized C), `VCAP` (Varactor/Var C), `IND`, `XFMR` (Transformer), `DIODE`, `ZENER`, `SCHOTTKY`, `LED` |
 | **3. Logic Gates** | 14 | `INV`, `BUF`, `TBUF` (Tri-State Buffer), `TINV` (Tri-State Inverter), `SBUF` (Schmitt Buffer), `SINV` (Schmitt Inverter), `AND` (2/3/4-in), `NAND` (2/3/4-in), `OR` (2/3/4-in), `NOR` (2/3/4-in), `XOR` (2/3/4-in), `XNOR` (2/3/4-in), `MUX2`, `DEMUX2` |
 | **4. Amplifiers** | 11 | `OPAMP`, `FD-OP` (Fully-Diff Op-Amp), `INST-A` (Instrumentation Amp), `INV-A` (Inverting Amp), `NINV-A` (Non-Inverting Amp), `OTA`, `GM-AMP`, `V-AMP`, `BUF-A` (Unity Buffer), `MIXER`, `SUM` |
@@ -22,13 +22,14 @@ All built-in symbols live in [`src/library/symbols.ts`](../src/library/symbols.t
 
 ---
 
-## 2. Two Ways to Choose PMOS Style (Arrow vs. Gate Bubble)
+## 2. MOSFET Symbol Style (Analog Source Arrows vs. Digital Plain NMOS / Bubble PMOS)
 
-1. **Pick directly from the library (per transistor)**:
-   - Use **`PMOS`** / **`PMOS4`** for classic analog textbook source-arrow style (or follow the project setting).
-   - Use **`PMOS ○`** (`pmos_bubble`) / **`PMOS4 ○`** (`pmos4_bubble`) whenever you want an explicit gate-inversion bubble symbol (with identical `D`, `G`, `S`, `B` pin geometry and electrical semantics—so you can even mix analog arrow PMOS and digital bubble PMOS on the same sheet).
-2. **Switch globally across the schematic**:
-   - Use **`View → PMOS Symbol Convention`** (or the Properties panel) to switch all `PMOS` / `PMOS4` / `DPMOS` instances between `Source arrow (analog textbook)`, `Gate bubble (digital)`, and `Arrow + bubble`.
+To keep the library clean and free of duplicate transistor entries, there is one canonical **`NMOS`**, **`PMOS`**, **`NMOS4`**, and **`PMOS4`** symbol with identical `D`, `G`, `S`, `B` pin coordinates across every convention:
+
+1. **One-click project switch**:
+   - Click **`Arrows`** or **`○ / Plain`** directly at the top of the **Transistors** section in the Left Sidebar, or choose **`View → MOSFET Symbol Convention`** (also in the right-hand Properties panel) to switch all inheriting `NMOS` / `PMOS` / `PMOS4` / `DNMOS` / `DPMOS` instances symmetrically between `Source arrows (analog textbook)`, `Bubble PMOS / plain NMOS (digital)`, and `Arrow + bubble`.
+2. **Per-transistor override**:
+   - Select any individual MOSFET (or multi-select several) and set **`MOSFET Symbol Style`** in the Properties panel to override the project convention on that specific transistor (e.g., mixing analog arrow transistors and digital bubble/plain pass transistors on the same schematic). Older saved files referencing `nmos_plain`, `pmos_bubble`, or `pmos4_bubble` migrate automatically on load.
 
 ---
 

@@ -54,7 +54,7 @@ Click the blue **Export** button in the toolbar (or press `Ctrl+E`) to open the 
 
 | Area | Before (v1 Baseline) | After (v2 Professional Upgrade) |
 |---|---|---|
-| **Symbol Catalog** | 48 symbols across 6 categories | **101 built-in symbols across 11 categories** (including dedicated Gate-Bubble PMOS `PMOS ○` / `PMOS4 ○` + global PMOS convention toggle), Favorites, Recents, Custom Symbol Studio, and **22 verified editable Hierarchical Subcircuits** (`E` / `Shift+E`) |
+| **Symbol Catalog** | 48 symbols across 6 categories | **99 deduplicated built-in symbols across 11 categories** (with 1-click `Arrows \| ○ / Plain` MOSFET convention switcher & per-instance `symbolStyle` override), Favorites, Recents, Custom Symbol Studio, and **22 verified editable Hierarchical Subcircuits** (`E` / `Shift+E`) |
 | **MOSFET Display** | Binary sizing toggle | **3-tier Display Modes** (`Minimal` Razavi default, `Annotated W/L = ...`, `Full Properties`) with per-device override |
 | **Label & Text Layout** | Fixed static anchor offsets (could touch nearby wires) | **Annotation Layout Engine** with 5-obstacle collision avoidance + manual drag (`labelOffset`) preservation (**0 collisions** verified across all 8 examples) |
 | **Typography & Math** | Basic single-subscript parser | **Pure-Vector LaTeX Engine** (`\Delta V_{th}`, `g_{m,n}`, `V_{\mathrm{CORE}}`, `\overline{\phi}`, `\frac{W}{L}`, multi-line `\\`) + double-click inline live editor |

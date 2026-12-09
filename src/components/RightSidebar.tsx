@@ -14,6 +14,7 @@ import {
 import { useEditorStore } from '../store/editorStore';
 import {
   getComponentDefinition,
+  hasMosStyleVariants,
   resolveComponentGeometry,
 } from '../library/symbols';
 import {
@@ -304,6 +305,35 @@ export const RightSidebar: React.FC = () => {
                       <option value="minimal">Minimal (Name Only)</option>
                       <option value="annotated">Annotated (W/L = ...)</option>
                       <option value="full">Full Properties</option>
+                    </select>
+                  </label>
+                )}
+
+                {hasMosStyleVariants(selectedDef) && (
+                  <label className="prop-field">
+                    <span>MOSFET Symbol Style</span>
+                    <select
+                      value={selectedInstance.symbolStyle ?? 'inherit'}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        store.updateInstanceProperties(selectedInstance.id, {
+                          symbolStyle:
+                            v === 'inherit' ? undefined : (v as PmosSymbolStyle),
+                        });
+                      }}
+                    >
+                      <option value="inherit">
+                        Inherit Project (
+                        {(settings.pmosStyle ?? 'arrow') === 'arrow'
+                          ? 'Arrows'
+                          : settings.pmosStyle === 'bubble'
+                            ? '○ / Plain'
+                            : 'Both'}
+                        )
+                      </option>
+                      <option value="arrow">Source arrow (analog)</option>
+                      <option value="bubble">Bubble / no arrow (digital)</option>
+                      <option value="both">Arrow + bubble</option>
                     </select>
                   </label>
                 )}
@@ -738,6 +768,36 @@ export const RightSidebar: React.FC = () => {
                   value={undefined}
                   onChange={(hex) => store.setSelectionColor(hex)}
                 />
+                {selection.some(
+                  (s) =>
+                    s.kind === 'instance' &&
+                    hasMosStyleVariants(
+                      getComponentDefinition(instanceById.get(s.id)?.componentId ?? ''),
+                    ),
+                ) && (
+                  <label className="prop-field" style={{ marginTop: 8 }}>
+                    <span>MOSFET Symbol Style</span>
+                    <select
+                      defaultValue=""
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        if (!v) return;
+                        store.setSelectionSymbolStyle(
+                          v === 'inherit' ? undefined : (v as PmosSymbolStyle),
+                        );
+                        e.target.value = '';
+                      }}
+                    >
+                      <option value="" disabled>
+                        Apply style to selected MOSFETs…
+                      </option>
+                      <option value="inherit">Inherit Project Convention</option>
+                      <option value="arrow">Source arrow (analog)</option>
+                      <option value="bubble">Bubble / no arrow (digital)</option>
+                      <option value="both">Arrow + bubble</option>
+                    </select>
+                  </label>
+                )}
                 <div className="prop-group-title" style={{ marginTop: 6 }}>
                   Quick Actions
                 </div>
@@ -796,13 +856,13 @@ export const RightSidebar: React.FC = () => {
                   </select>
                 </label>
                 <label className="prop-field">
-                  <span>PMOS Symbol Convention</span>
+                  <span>MOSFET Symbol Convention</span>
                   <select
                     value={settings.pmosStyle ?? 'arrow'}
                     onChange={(e) => store.setPmosStyle(e.target.value as PmosSymbolStyle)}
                   >
-                    <option value="arrow">Source arrow (analog)</option>
-                    <option value="bubble">Gate bubble (digital)</option>
+                    <option value="arrow">Source arrows (analog)</option>
+                    <option value="bubble">Bubble / no arrow (digital)</option>
                     <option value="both">Arrow + bubble</option>
                   </select>
                 </label>

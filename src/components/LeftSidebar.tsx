@@ -39,6 +39,7 @@ export const LeftSidebar: React.FC = () => {
   const recentIds = useEditorStore((s) => s.recentComponentIds);
   const customSymbols = useEditorStore((s) => s.project.customSymbols);
   const pmosStyle = useEditorStore((s) => s.project.settings.pmosStyle);
+  const setPmosStyle = useEditorStore((s) => s.setPmosStyle);
   const startPlaceInstance = useEditorStore((s) => s.startPlaceInstance);
   const startPlaceLabel = useEditorStore((s) => s.startPlaceLabel);
   const toggleFavorite = useEditorStore((s) => s.toggleFavoriteComponent);
@@ -203,7 +204,28 @@ export const LeftSidebar: React.FC = () => {
               </button>
 
               {!isCollapsed && (
-                <div className="lib-grid">
+                <>
+                  {cat.id === 'transistors' && (
+                    <div className="lib-style-bar" role="group" aria-label="MOSFET symbol style">
+                      <button
+                        type="button"
+                        className={`lib-style-pill ${(pmosStyle ?? 'arrow') === 'arrow' ? 'active' : ''}`}
+                        title="Analog textbook style: source arrows on NMOS & PMOS"
+                        onClick={() => setPmosStyle('arrow')}
+                      >
+                        Arrows
+                      </button>
+                      <button
+                        type="button"
+                        className={`lib-style-pill ${pmosStyle === 'bubble' ? 'active' : ''}`}
+                        title="Digital CMOS style: gate-bubble PMOS & arrowless NMOS"
+                        onClick={() => setPmosStyle('bubble')}
+                      >
+                        ○ / Plain
+                      </button>
+                    </div>
+                  )}
+                  <div className="lib-grid">
                   {items.map((comp) => {
                     const isActive =
                       mode === 'place-instance' && placingComponentId === comp.id;
@@ -260,7 +282,8 @@ export const LeftSidebar: React.FC = () => {
                       <span className="lib-card-name">LABEL</span>
                     </button>
                   )}
-                </div>
+                  </div>
+                </>
               )}
             </section>
           );

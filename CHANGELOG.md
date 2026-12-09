@@ -5,7 +5,7 @@ All notable changes to **Analog Schematic Studio** are documented in this file.
 ## [2.0.0] — 2026-12-09
 
 ### Added
-- **101 built-in symbols across 11 categories** on a unified 20-unit grid, including dedicated **Gate-Bubble PMOS symbols** (`pmos_bubble`, `pmos4_bubble`) alongside analog source-arrow PMOS (`pmos`, `pmos4`), plus a global **PMOS Symbol Convention** toggle (`Source arrow` / `Gate bubble` / `Arrow + bubble`).
+- **99 deduplicated built-in symbols across 11 categories** on a unified 20-unit grid, with canonical `NMOS` / `PMOS` / `NMOS4` / `PMOS4` symbols supporting both analog source arrows and digital gate-bubble PMOS / arrowless NMOS via a 1-click Transistors sidebar switcher (`Arrows` / `○ / Plain`), global **MOSFET Symbol Convention** setting, and per-instance `symbolStyle` override.
 - **Three MOSFET Display Modes**: `Minimal` (name only, default), `Annotated` (`W/L = ...`), and `Full Properties`, with per-instance overrides.
 - **Annotation Layout Engine**: automatic 5-obstacle collision avoidance for component names, Net Labels, and optional Pin Names, while preserving manual drag offsets (`labelOffset`).
 - **Pure Vector LaTeX Engine**: native SVG math rendering for subscripts/superscripts, Greek letters, operators, roman/bold text, overlines, fractions, and multi-line labels, plus double-click inline editing with live vector preview.
